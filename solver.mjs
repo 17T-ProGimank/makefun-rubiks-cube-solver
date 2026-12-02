@@ -385,16 +385,17 @@ const dist2 = (c6, e6, so, par) =>
   Math.max(T.pC[(c6 * N_SLICE_ORD + so) * 2 + par], T.pE[(e6 * N_SLICE_ORD + so) * 2 + par]);
 
 /**
- * The shortest solution of `cube` the search reaches within `nodeBudget` search nodes (at most 22
- * moves). {moves, nodes}: moves is an array of move numbers, or null when none was found in budget.
- * Deterministic: the budget counts nodes, never time.
+ * The shortest solution of `cube` the search reaches within `nodeBudget` search nodes (at most
+ * `maxLen` - 1 moves; a later axis passes the best length found so far so it only accepts strictly
+ * shorter solutions). {moves, nodes}: moves is an array of move numbers, or null when none was
+ * found in budget. Deterministic: the budget counts nodes, never time.
  */
-export function solve(cube, nodeBudget) {
+export function solve(cube, nodeBudget, maxLen = 23) {
   initTables();
   const s = startCoords(cube);
   const path = new Int8Array(24);
   let best = null;
-  let bestLen = 23;
+  let bestLen = maxLen;
   let nodes = 0;
   let exhausted = false;
 
@@ -489,9 +490,9 @@ export function solve(cube, nodeBudget) {
 }
 
 /** Solves the facelet string of one instance, returning the move string or null. */
-export function solveFacelets(facelets, nodeBudget) {
+export function solveFacelets(facelets, nodeBudget, maxLen = 23) {
   const cube = fromFacelets(facelets.trim());
   if (cube === null) return null;
-  const { moves } = solve(cube, nodeBudget);
+  const { moves } = solve(cube, nodeBudget, maxLen);
   return moves === null ? null : moves.map(moveName).join(' ');
 }
